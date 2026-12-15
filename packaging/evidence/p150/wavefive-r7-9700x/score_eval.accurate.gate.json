@@ -1,0 +1,55 @@
+{
+ "per_prompt": [
+  {
+   "seq": 1,
+   "generated": 32,
+   "agree": 30,
+   "first_mismatch": 12
+  },
+  {
+   "seq": 2,
+   "generated": 32,
+   "agree": 32,
+   "first_mismatch": null
+  },
+  {
+   "seq": 3,
+   "generated": 32,
+   "agree": 28,
+   "first_mismatch": 0
+  },
+  {
+   "seq": 4,
+   "generated": 32,
+   "agree": 29,
+   "first_mismatch": 16
+  },
+  {
+   "seq": 5,
+   "generated": 32,
+   "agree": 29,
+   "first_mismatch": 10
+  },
+  {
+   "seq": 6,
+   "generated": 32,
+   "agree": 29,
+   "first_mismatch": 9
+  },
+  {
+   "seq": 7,
+   "generated": 32,
+   "agree": 23,
+   "first_mismatch": 0
+  },
+  {
+   "seq": 8,
+   "generated": 32,
+   "agree": 27,
+   "first_mismatch": 4
+  }
+ ],
+ "agreement": 0.88671875,
+ "exact_prompts": 1,
+ "prompts": 8
+}

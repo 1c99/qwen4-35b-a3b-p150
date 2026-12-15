@@ -1,0 +1,133 @@
+{
+ "seq": 0,
+ "tokens": 108,
+ "prefill": 104,
+ "decode": 4,
+ "control": "no_ple",
+ "precision": [
+  "attn"
+ ],
+ "layers": {
+  "1": {
+   "load_s": 0.3,
+   "prefill_s": 0.24,
+   "prefill": {
+    "pcc": 0.962266,
+    "nrmse": 0.276447
+   },
+   "stages": {
+    "mixer_in": {
+     "pcc": 0.825665,
+     "nrmse": 0.57597
+    },
+    "mixer_out": {
+     "pcc": 0.927727,
+     "nrmse": 0.37728
+    },
+    "mlp_in": {
+     "pcc": 0.792334,
+     "nrmse": 0.669379
+    },
+    "mlp_out": {
+     "pcc": 0.598278,
+     "nrmse": 0.937145
+    }
+   },
+   "decode": [
+    {
+     "out": {
+      "pcc": 0.979801,
+      "nrmse": 0.20237
+     },
+     "mixer_in": {
+      "pcc": 0.885022,
+      "nrmse": 0.469453
+     },
+     "mixer_out": {
+      "pcc": 0.886252,
+      "nrmse": 0.464615
+     },
+     "mlp_in": {
+      "pcc": 0.839768,
+      "nrmse": 0.601201
+     },
+     "mlp_out": {
+      "pcc": 0.618787,
+      "nrmse": 1.222502
+     }
+    },
+    {
+     "out": {
+      "pcc": 0.937676,
+      "nrmse": 0.361329
+     },
+     "mixer_in": {
+      "pcc": 0.802165,
+      "nrmse": 0.619808
+     },
+     "mixer_out": {
+      "pcc": 0.943175,
+      "nrmse": 0.333053
+     },
+     "mlp_in": {
+      "pcc": 0.696478,
+      "nrmse": 0.795222
+     },
+     "mlp_out": {
+      "pcc": 0.400332,
+      "nrmse": 1.047855
+     }
+    },
+    {
+     "out": {
+      "pcc": 0.964055,
+      "nrmse": 0.270564
+     },
+     "mixer_in": {
+      "pcc": 0.771293,
+      "nrmse": 0.641588
+     },
+     "mixer_out": {
+      "pcc": 0.906282,
+      "nrmse": 0.422607
+     },
+     "mlp_in": {
+      "pcc": 0.76293,
+      "nrmse": 0.707194
+     },
+     "mlp_out": {
+      "pcc": 0.452694,
+      "nrmse": 1.165728
+     }
+    },
+    {
+     "out": {
+      "pcc": 0.87535,
+      "nrmse": 0.526671
+     },
+     "mixer_in": {
+      "pcc": 0.932869,
+      "nrmse": 0.372055
+     },
+     "mixer_out": {
+      "pcc": 0.962357,
+      "nrmse": 0.278951
+     },
+     "mlp_in": {
+      "pcc": 0.756981,
+      "nrmse": 0.719001
+     },
+     "mlp_out": {
+      "pcc": 0.63066,
+      "nrmse": 0.815813
+     }
+    }
+   ]
+  }
+ },
+ "ngram_ids_equal": true,
+ "ple_rows": {
+  "pcc": 1.0,
+  "nrmse": 0.0
+ }
+}
