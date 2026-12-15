@@ -1,0 +1,104 @@
+{
+ "n": 10,
+ "max_tokens": 64,
+ "first_request_s": 9.462622514000032,
+ "sample_text": "When sunlight reaches Earth's atmosphere, shorter wavelengths of light (blue and violet) are scattered more strongly than longer wavelengths by the tiny gas molecules in the air \u2014 a phenomenon called Rayleigh scattering. Our eyes are more sensitive to blue than violet, and some violet light is absorbed by the atmosphere, so we perceive the sky",
+ "wall_p50_s": 6.970664977001434,
+ "wall_p90_s": 6.972659754999768,
+ "completion_tokens": 64,
+ "prompt_tokens": 34,
+ "server_ttft_p50_s": 0.8003,
+ "server_decode_tok_s_p50": 10.222,
+ "rows": [
+  {
+   "wall_s": 6.97202013199967,
+   "ttft_s": 0.801,
+   "decode_tokens_per_s": 10.221,
+   "request_s": 6.9709,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.969823365001503,
+   "ttft_s": 0.8002,
+   "decode_tokens_per_s": 10.224,
+   "request_s": 6.9689,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.972659754999768,
+   "ttft_s": 0.8002,
+   "decode_tokens_per_s": 10.219,
+   "request_s": 6.9717,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.971507313999609,
+   "ttft_s": 0.8003,
+   "decode_tokens_per_s": 10.221,
+   "request_s": 6.9704,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.995232617000511,
+   "ttft_s": 0.8004,
+   "decode_tokens_per_s": 10.182,
+   "request_s": 6.9943,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.970434769000349,
+   "ttft_s": 0.8004,
+   "decode_tokens_per_s": 10.222,
+   "request_s": 6.9695,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.970664977001434,
+   "ttft_s": 0.8002,
+   "decode_tokens_per_s": 10.222,
+   "request_s": 6.9697,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.964084436000121,
+   "ttft_s": 0.8002,
+   "decode_tokens_per_s": 10.232,
+   "request_s": 6.9631,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.966228985998896,
+   "ttft_s": 0.8003,
+   "decode_tokens_per_s": 10.229,
+   "request_s": 6.9652,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  },
+  {
+   "wall_s": 6.965393441998458,
+   "ttft_s": 0.8002,
+   "decode_tokens_per_s": 10.231,
+   "request_s": 6.9644,
+   "prompt_tokens": 34,
+   "completion_tokens": 64,
+   "total_tokens": 98
+  }
+ ]
+}

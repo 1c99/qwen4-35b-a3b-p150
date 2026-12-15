@@ -1,0 +1,153 @@
+{
+ "seq": 0,
+ "tokens": 108,
+ "prefill": 104,
+ "decode": 4,
+ "control": "ngram_shift",
+ "precision": [
+  "attn"
+ ],
+ "layers": {
+  "1": {
+   "load_s": 0.2,
+   "prefill_s": 0.29,
+   "prefill": {
+    "pcc": 0.984843,
+    "nrmse": 0.173818
+   },
+   "stages": {
+    "mixer_in": {
+     "pcc": 0.773582,
+     "nrmse": 0.668389
+    },
+    "mixer_out": {
+     "pcc": 0.949641,
+     "nrmse": 0.315945
+    },
+    "mlp_in": {
+     "pcc": 0.873516,
+     "nrmse": 0.496526
+    },
+    "mlp_out": {
+     "pcc": 0.84371,
+     "nrmse": 0.539188
+    },
+    "ple_delta": {
+     "pcc": 0.526467,
+     "nrmse": 0.965499
+    }
+   },
+   "decode": [
+    {
+     "out": {
+      "pcc": 0.996638,
+      "nrmse": 0.081963
+     },
+     "mixer_in": {
+      "pcc": 0.812065,
+      "nrmse": 0.611612
+     },
+     "mixer_out": {
+      "pcc": 0.931598,
+      "nrmse": 0.3636
+     },
+     "mlp_in": {
+      "pcc": 0.929326,
+      "nrmse": 0.373749
+     },
+     "mlp_out": {
+      "pcc": 0.91465,
+      "nrmse": 0.404899
+     },
+     "ple_delta": {
+      "pcc": 0.771785,
+      "nrmse": 0.661907
+     }
+    },
+    {
+     "out": {
+      "pcc": 0.994912,
+      "nrmse": 0.100844
+     },
+     "mixer_in": {
+      "pcc": 0.765204,
+      "nrmse": 0.705661
+     },
+     "mixer_out": {
+      "pcc": 0.965442,
+      "nrmse": 0.260728
+     },
+     "mlp_in": {
+      "pcc": 0.798904,
+      "nrmse": 0.636932
+     },
+     "mlp_out": {
+      "pcc": 0.775634,
+      "nrmse": 0.631245
+     },
+     "ple_delta": {
+      "pcc": 0.838677,
+      "nrmse": 0.57683
+     }
+    },
+    {
+     "out": {
+      "pcc": 0.990497,
+      "nrmse": 0.137775
+     },
+     "mixer_in": {
+      "pcc": 0.766569,
+      "nrmse": 0.654794
+     },
+     "mixer_out": {
+      "pcc": 0.946427,
+      "nrmse": 0.323229
+     },
+     "mlp_in": {
+      "pcc": 0.857518,
+      "nrmse": 0.519164
+     },
+     "mlp_out": {
+      "pcc": 0.864779,
+      "nrmse": 0.526139
+     },
+     "ple_delta": {
+      "pcc": 0.671339,
+      "nrmse": 0.813986
+     }
+    },
+    {
+     "out": {
+      "pcc": 0.99677,
+      "nrmse": 0.080303
+     },
+     "mixer_in": {
+      "pcc": 0.995239,
+      "nrmse": 0.097467
+     },
+     "mixer_out": {
+      "pcc": 0.992368,
+      "nrmse": 0.129244
+     },
+     "mlp_in": {
+      "pcc": 0.980554,
+      "nrmse": 0.19725
+     },
+     "mlp_out": {
+      "pcc": 0.970466,
+      "nrmse": 0.251776
+     },
+     "ple_delta": {
+      "pcc": 0.946758,
+      "nrmse": 0.336581
+     }
+    }
+   ]
+  }
+ },
+ "ngram_ids_equal": false,
+ "ple_rows": {
+  "pcc": 0.046701,
+  "nrmse": 1.380548
+ }
+}

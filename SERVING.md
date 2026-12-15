@@ -1,0 +1,28 @@
+# Serving
+
+> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
+> test's reference check, the device accuracy tests) need those files.
+
+
+```bash
+QWEN4_WEIGHTS=<snapshot dir> QWEN4_CACHE=<tensor cache dir> QWEN4_PROFILE=accurate \
+  python -m uvicorn --host 0.0.0.0 --port 20000 tt_qwen4.server.app:app
+```
+
+- `GET /health`: 200 once the model is loaded, 503 with the reason while starting or after a failed start.
+- `GET /v1/models`: one model, `qwen4-35b-a3b-p150`.
+- `POST /v1/completions`: `{"prompt": str, "max_tokens": int}`.
+- `POST /v1/chat/completions`: `{"messages": [{"role": "system"|"user"|"assistant", "content": str or text
+  parts}], "max_tokens": int, "chat_template_kwargs": {"enable_thinking": bool}}`.
+- Responses follow the OpenAI shapes (`choices`, `usage`) plus a `timing` object (`ttft_s`,
+  `decode_tokens_per_s`, `request_s`).
+- Greedy decoding only: a `temperature` other than 0, `stream`, `n` > 1, image or audio parts, unknown fields,
+  and prompt plus `max_tokens` beyond 2048 tokens are rejected with 400.
+- One request at a time: the server holds one p150 and serialises requests.
+
+Environment: `QWEN4_WEIGHTS`, `QWEN4_CACHE`, `QWEN4_PROFILE` (`fast` | `accurate`, default `accurate`),
+`QWEN4_TRACE` (default 1), `QWEN4_BACKEND` (`tt`, the only backend).
+
+Smoke test against a running server: `python -m tt_qwen4.server.smoke_test --port 20000`
+(or `code/scripts/container_smoke.sh 20000`).

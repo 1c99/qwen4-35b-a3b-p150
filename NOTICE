@@ -1,0 +1,28 @@
+qwen4-35b-a3b-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, Alibaba Cloud (Qwen) or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  Qwen/Qwen4-35B-A3B, commit 849378c8db0d4537b7c6731738147378729d8920
+  https://huggingface.co/Qwen/Qwen4-35B-A3B
+  Apache-2.0, per the licence of that repository. Downloaded from that repository at run time and not
+  redistributed here. The checkpoint's chat template is used at run time and is not shipped.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified;
+  the Gated DeltaNet, gated attention and sparse MoE blocks are imported from its models/demos/blackhole/qwen36
+  and models/experimental/gated_attention_gated_deltanet code.
+  Hugging Face transformers (commit c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c), Apache-2.0: the fp32 reference runs
+  it, and the n-gram hash in code/tt_qwen4/host/ngram.py follows its Qwen4MoeTextNGramEmbedding.
+
+Data
+  packaging/evidence/config.json is the model configuration of Qwen/Qwen4-35B-A3B at the commit above, Apache-2.0.
+  packaging/evidence/tensors.json lists the name, dtype and shape of each tensor in that checkpoint (no
+  weight values).
+  code/tt_qwen4/samples/: prompts and chat questions written for this package, with fp32 reference results,
+  Apache-2.0. media/demo.md: model output generated on a p150a for questions written for this package,
+  Apache-2.0. The repository holds no patient data.

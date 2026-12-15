@@ -1,0 +1,152 @@
+# SPDX-License-Identifier: Apache-2.0
+# tt-model-manager container manifest (schema 5.1): the Qwen4-35B-A3B text decoder on one Tenstorrent Blackhole
+# p150, served by its own OpenAI-compatible FastAPI app (kind tt-dit-server).
+#   python -c "from tt_kernel.container_manifest import load_container_manifest as L; L('tt-model.yaml', check_sources=True)"
+schema: "5.1"
+
+repo: "1c99/qwen4-35b-a3b-p150"
+name: "qwen4-35b-a3b-p150"
+
+# A pointer, never baked into the image. Apache-2.0, not gated. About 114 GB: the vision tower and MTP tensors share
+# shards with the decoder, so the decoder shards are fetched whole.
+weights:
+  repo: "Qwen/Qwen4-35B-A3B"
+  revision: "849378c8db0d4537b7c6731738147378729d8920"
+  allow_patterns: ["config.json", "generation_config.json", "model-*.safetensors", "model.safetensors.index.json",
+                   "tokenizer-compat/*"]
+
+kind: tt-dit-server
+arch: blackhole
+
+source:
+  tt_metal: {repo: "https://github.com/tenstorrent/tt-metal.git", ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"}
+  # The tt-metal models/ code the port imports (Gated DeltaNet, gated attention and sparse MoE of the qwen36 demo).
+  code:
+    - models/common
+    - models/demos/blackhole/qwen36
+    - models/experimental/gated_attention_gated_deltanet
+    - models/tt_transformers
+  extra_code:
+    - root: code
+      paths: [tt_qwen4, scripts, PYTHON.md]
+  ubuntu: "22.04"
+  python: "3.12"
+
+runtime:
+  app: "tt_qwen4.server.app:app"
+  mesh_shape_env: TT_MESH_SHAPE
+  packages:
+    - "numpy>=1.24.4,<2"
+    - huggingface_hub
+    - safetensors
+    - tokenizers
+    - jinja2
+
+serve:
+  port: 20000
+  hardware: p150
+  mesh_device: P150
+  env:
+    TT_WEIGHTS_REVISION: "849378c8db0d4537b7c6731738147378729d8920"
+    TT_METAL_VISIBLE_DEVICES: "0"
+    QWEN4_BACKEND: "tt"
+    QWEN4_TRACE: "1"
+
+serve_profiles:
+  - name: fast
+    description: "bfloat4_b expert gate/up, bfloat8_b expert down and other matmul weights, bf16 activations and KV cache; the prompt runs as one prefill (chunked delta-rule kernel in the DeltaNet layers); traced single-token decode"
+    env: {QWEN4_PROFILE: fast}
+  - name: accurate
+    description: "Same weights and traced decode as fast; the prompt runs token by token through the traced decode graph (time to first token grows with the prompt)"
+    env: {QWEN4_PROFILE: accurate}
+default_profile: fast
+
+# Run inside the finished image: no device, no weights.
+verify:
+  - "import tt_qwen4.server.app as a; assert a.app"
+  - "from tt_qwen4.server.app import parse_mesh_shape as p; assert p('1x1') == p('(1, 1)') == (1, 1)"
+  - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
+  - "import numpy, torch, safetensors, huggingface_hub, tokenizers, jinja2, fastapi, uvicorn, pydantic"
+  - "from tt_qwen4.api import DEFAULT_REVISION; assert DEFAULT_REVISION == '849378c8db0d4537b7c6731738147378729d8920'"
+  - "from tt_qwen4.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
+  - "from tt_qwen4.gates import LAYER; assert LAYER == {'pcc_min': 0.995, 'nrmse_max': 0.10}"
+
+card:
+  attribution: >-
+    Derived from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) by the Qwen team (Alibaba Cloud),
+    unmodified weights, Apache-2.0. See the original model card for training and evaluation details.
+  description: >-
+    The text decoder of Qwen4-35B-A3B, a general-purpose language model (not a medical model). 56.8B parameters in
+    the checkpoint: 32.2B in 10,240 routed experts (40 layers, 256 experts each, 8 active per token, plus a gated
+    shared expert), 20.5B in a hashed n-gram embedding table read by one layer, 1.0B in the input embedding and LM
+    head, 1.8B in the token mixers (1.3B), 4-stream hyper-connections (0.34B), shared experts and routers (0.15B),
+    and 1.3B in the vision tower and multi-token-prediction head, which this package does not run. 30 of the 40 layers are Gated DeltaNet (linear attention with a
+    recurrent state), 10 are gated full attention. Text in, greedy text out, through an OpenAI-compatible
+    `/v1/chat/completions` and `/v1/completions` (non-streaming). The context is capped at 2048 tokens, the window in
+    which the model's sparse-attention indexer selects every earlier token, so dense causal attention computes the
+    same function and the indexer is not run. That bound comes from reading the model code and config (the indexer
+    budget), not from a measurement. The container image has not been built or published yet; the "Packaged and
+    published" line below names the packaging tool and manifest schema only.
+  intended_use: >-
+    Research and engineering on large mixture-of-experts language models on Tenstorrent hardware: running and
+    measuring the model on one card, and comparing it with the fp32 CPU reference of the same weights. A
+    general-purpose assistant model with low-bit expert weights; not for medical, legal or other high-stakes use.
+  quickstart: |
+    Send one chat request to the server port:
+
+    ```bash
+    curl -s localhost:20000/v1/chat/completions -H 'Content-Type: application/json' \
+      -d '{"messages": [{"role": "user", "content": "Name the three primary colours of light."}],
+           "max_tokens": 64, "chat_template_kwargs": {"enable_thinking": false}}'
+    ```
+
+    `examples/quickstart.py` sends the same request with the Python standard library.
+  usage: |
+    The generic line above about the request shapes does not apply here: this server follows the OpenAI request and
+    response shapes for the subset described next.
+
+    The two POST routes accept a non-streaming subset of the OpenAI request fields and answer in the OpenAI response
+    shapes. `POST /v1/chat/completions` takes OpenAI-style `messages` (system, user and assistant roles, text only),
+    `max_tokens` and `chat_template_kwargs.enable_thinking`; `POST /v1/completions` takes a raw `prompt`. Both decode
+    greedily and return the OpenAI shapes plus a `timing` object (`ttft_s`, `decode_tokens_per_s`, `request_s`).
+    Sampling (`temperature` other than 0), streaming, `n` > 1, images and requests beyond 2048 tokens get a 400.
+    `GET /health` and `GET /v1/models` report the server state. The prompt is rendered by the chat template of the
+    pinned checkpoint. In Python, `tt_qwen4.api.Qwen4.open(...)` gives `chat` and `complete`.
+  performance: |
+    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+
+    ### Speed on a p150
+
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every row with its N, p90 and evidence file.
+
+    - Decode step, traced, one decode graph for both profiles (p50, N=64): 10.8 tok/s (`fast`), 10.8 tok/s (`accurate`)
+    - Time to first token, 16-token prompt (p50, N=5): 472.9 ms (`fast`), 1827.9 ms (`accurate`)
+    - Time to first token, 128-token prompt (p50, N=5): 1485.9 ms (`fast`), 12121.6 ms (`accurate`)
+    - Served `POST /v1/chat/completions`, 64 new tokens, client wall (p50, N=10): 6.97 seconds (`fast`), 9.37 seconds (`accurate`)
+  limitations: |
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - A general LLM, not a medical model. Research use only.
+    - Text only: the vision tower and the multi-token-prediction head are in the checkpoint but not run.
+    - Context capped at 2048 tokens (prompt plus new tokens). The bound comes from reading the model code.
+    - Greedy decoding only; no sampling, streaming or batching. One request at a time. `tt` is the only backend.
+    - The first start converts the bf16 checkpoint into a 26 GB ttnn tensor cache before it serves.
+    - Task accuracy and text quality on the device are not measured.
+  licensing: |
+    - Weights: [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) at commit `849378c8db0d4537b7c6731738147378729d8920`, Apache-2.0, downloaded at serve time, not redistributed here.
+    - Upstream code: none vendored; the fp32 reference runs transformers (Apache-2.0) at commit `c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c` in its own environment, and the n-gram hash in `code/tt_qwen4/host/ngram.py` follows its Qwen4 code.
+    - Port and serving code (`code/`): Apache-2.0; the Gated DeltaNet, gated attention and sparse MoE blocks are imported from tt-metal's qwen36 demo.
+    - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
+    - Samples: `code/tt_qwen4/samples/`, prompts and fp32 reference results written for this package, Apache-2.0.
+    - Media: `media/demo.md`, a transcript of model output generated on a p150a, Apache-2.0.
+  related: |
+    - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
+    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
+    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 pathology tile encoder on the p150.
+  license:
+    id: apache-2.0
+  pipeline_tag: "text-generation"
+  base_model:
+    - "Qwen/Qwen4-35B-A3B"
