@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tt-qwen4"
-version = "0.1.1"
+version = "0.1.2"
 description = "Qwen4-35B-A3B text decoder on one Tenstorrent Blackhole p150, with a layer-streaming fp32 CPU reference"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
