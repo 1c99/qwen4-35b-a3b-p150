@@ -6,6 +6,19 @@ All notable changes to qwen4-35b-a3b-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
+### Added
+
+- `packaging/ci/suite.yaml`: the device suite, the device-test failures the card lists, and the card speed rows, for
+  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the WAVEFIVE
+  evidence, the baseline for the 15% regression check.
+
+### Changed
+
+- Development tooling, not used by the package at run time: the accuracy check v2 reference and gate runner
+  (`code/scripts/cleanroom_v2.py`), with tt-med-common 0.2.0 vendored. Its results are not in this release.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

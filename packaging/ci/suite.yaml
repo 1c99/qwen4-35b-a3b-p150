@@ -1,0 +1,36 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-11 p150a runs.
+# The end-to-end test writes e2e.<profile>.json into its working directory, so it runs in the step's output folder.
+# The bench keeps the card's decode row (64 steps) and its 16-token first-token row (5 repetitions) only.
+schema: tt-med-ci/1
+port: qwen4-35b-a3b-p150
+env:
+  PYTHONPATH: "{repo}/code"
+  HF_HUB_OFFLINE: "1"
+  QWEN4_WEIGHTS: "{data}/weights"
+  QWEN4_CACHE: "{data}/cache"
+device_suite:
+  - step: e2e
+    cwd: "{out}"
+    pytest: ["-q", "-m", "device", "{repo}/code/tt_qwen4/tests/test_e2e_device.py"]
+    env: {}
+    ram: true
+    timeout_min: 45
+bench:
+  - run: fast
+    argv: ["python", "code/scripts/bench.py", "--weights", "{data}/weights", "--cache", "{data}/cache",
+           "--fast-lengths", "16", "--accurate-lengths", "16", "--out", "{out}"]
+    ram: true
+    timeout_min: 45
+    metrics:
+      - name: decode_traced_p50
+        path: [{path: "decode step, traced (host inputs + execute_trace + logits readback + argmax)"}, p50_ms]
+        unit: ms
+        better: lower
+        n: 64
+        evidence: packaging/evidence/p150/wavefive-r7-9700x/bench.jsonl
+      - name: ttft_16_p50
+        path: [{path: "time to first token, fast profile", prompt_tokens: 16}, p50_ms]
+        unit: ms
+        better: lower
+        n: 5
+        evidence: packaging/evidence/p150/wavefive-r7-9700x/bench.jsonl

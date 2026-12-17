@@ -1,2 +1,0 @@
-FAIL chain_seq0 holds 0 layers, not 40
-1 failures

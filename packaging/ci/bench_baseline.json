@@ -1,0 +1,56 @@
+{
+ "schema": "tt-med-bench-baseline/1",
+ "port": "qwen4-35b-a3b-p150",
+ "host": "wavefive-r7-9700x",
+ "threshold": 0.15,
+ "source": "committed p150a evidence; AICLK was not recorded in those runs",
+ "metrics": {
+  "fast/decode_traced_p50": {
+   "value": 92.65,
+   "unit": "ms",
+   "better": "lower",
+   "n": 64,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/bench.jsonl",
+   "path": [
+    {
+     "path": "decode step, traced (host inputs + execute_trace + logits readback + argmax)"
+    },
+    "p50_ms"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0047,
+    "values": [
+     92.61,
+     92.18
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  },
+  "fast/ttft_16_p50": {
+   "value": 472.9,
+   "unit": "ms",
+   "better": "lower",
+   "n": 5,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/bench.jsonl",
+   "path": [
+    {
+     "path": "time to first token, fast profile",
+     "prompt_tokens": 16
+    },
+    "p50_ms"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0,
+    "values": [
+     473.1,
+     473.1
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  }
+ }
+}

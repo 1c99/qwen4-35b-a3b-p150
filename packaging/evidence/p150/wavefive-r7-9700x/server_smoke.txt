@@ -1,7 +1,0 @@
-ok   health 200 
-ok   models lists the model 
-ok   completion names Paris 
-ok   chat answers 144 
-ok   sampling rejected with 400 
-ok   over-long request rejected with 400 
-SMOKE_EXIT 0
