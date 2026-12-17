@@ -1,1 +1,0 @@
-CONTROL TRIPPED ITS TARGET silu_gate

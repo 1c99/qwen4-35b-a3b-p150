@@ -1,8 +1,8 @@
 # Python API
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release. Commands below that compare with them (the smoke test's reference check, the device
+> accuracy tests) need those files.
 
 
 ```python
