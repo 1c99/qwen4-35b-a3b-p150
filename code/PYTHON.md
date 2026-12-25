@@ -15,7 +15,7 @@ with Qwen4.open("<snapshot of Qwen/Qwen4-35B-A3B>", cache_root="<ttnn tensor cac
 ```
 
 - `Qwen4.open(weights_dir, cache_root=None, trace=True, profile=None)` opens the p150, loads the 40-layer text
-  decoder (9.9 s measured on the WAVEFIVE test PC with the tensor cache filled and the checkpoint in the
+  decoder (9.9 s measured on the test PC with the tensor cache filled and the checkpoint in the
   page cache) and closes the card on exit. The first open converts the bf16 checkpoint into the ttnn tensor cache
   (about 26 GB, 74.0 s measured with a cold page cache), in a subdirectory of `cache_root` named after the
   checkpoint revision.

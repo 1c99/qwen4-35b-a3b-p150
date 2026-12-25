@@ -6,6 +6,8 @@ All notable changes to qwen4-35b-a3b-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+- Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
+
 ## [0.1.3] - 2026-12-25
 
 ### Changed
@@ -36,7 +38,7 @@ All notable changes to qwen4-35b-a3b-p150 are listed here. The format follows
 ### Added
 
 - `packaging/ci/suite.yaml`: the device suite, the device-test failures the card lists, and the card speed rows, for
-  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the WAVEFIVE
+  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the test PC
   evidence, the baseline for the 15% regression check.
 
 ### Changed
@@ -51,5 +53,5 @@ All notable changes to qwen4-35b-a3b-p150 are listed here. The format follows
 - First public release of Qwen4-35B-A3B on Tenstorrent p150a.
 - TTNN port of the Qwen4-35B-A3B text decoder (`Qwen/Qwen4-35B-A3B`) for one Tenstorrent p150a, pinned to tt-metal v0.81.0-rc1 (`18b718f8`), with the `fast` and `accurate` profiles and a 2048-token context.
 - Python API (`tt_qwen4.api.Qwen4`) and an OpenAI-compatible server with `POST /v1/chat/completions` and `POST /v1/completions`.
-- Device speed evidence from one p150a in the WAVEFIVE test PC, measured on 2026-12-11, in `packaging/evidence/p150/wavefive-r7-9700x/`.
+- Device speed evidence from one p150a in the test PC, measured on 2026-12-11, in `packaging/evidence/p150/wavefive-r7-9700x/`.
 - README in the public layout, `docs/VALIDATION.md` (accuracy validation in progress; results in v0.2), `docs/PERFORMANCE.md`, `LICENSE` (Apache-2.0), `CONTRIBUTING.md`, `SECURITY.md` and a CI workflow for ruff and the host tests.

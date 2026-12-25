@@ -1,6 +1,6 @@
 # Performance: Qwen4-35B-A3B on Tenstorrent p150a
 
-Speed of this port on one Tenstorrent p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16,
+Speed of this port on one Tenstorrent p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16,
 Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`). The text below is the speed section of the model card
 (`tt-model.yaml`, `card.performance`), copied unchanged. File names in it are relative to
 [`packaging/evidence/p150/wavefive-r7-9700x/`](../packaging/evidence/p150/wavefive-r7-9700x/).
@@ -14,7 +14,7 @@ The default profile is `fast`.
 
 ## Speed on the p150a
 
-Measured on 2026-12-11 on the WAVEFIVE test PC (one p150a, tt-metal v0.81.0-rc1, `18b718f8`; fast dispatch,
+Measured on 2026-12-11 on the test PC (one p150a, tt-metal v0.81.0-rc1, `18b718f8`; fast dispatch,
 worker dispatch cores, 11 x 10 grid, 1 command queue). Traced decode equals eager decode bit for bit: the same
 tokens and logits (max absolute difference 0.0) for 8 prompts x 32 tokens (`trace.json`).
 
