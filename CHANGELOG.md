@@ -6,6 +6,15 @@ All notable changes to qwen4-35b-a3b-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-25
+
+### Changed
+
+- README, model card and `docs/VALIDATION.md` said that the accuracy validation was in progress. It had finished:
+  accuracy check v2 of 2026-12-17 (the test PC's p150a) is FAIL, 8 of 12 rows pass. They now say so. The per-row results
+  are not published yet, and the skip message of the host tests no longer promises them in v0.2. No new measurement
+  and no change to the model or runtime code.
+
 ## [0.1.2] - 2026-12-17
 
 ### Removed
