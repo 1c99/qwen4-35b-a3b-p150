@@ -6,7 +6,7 @@ import pytest
 from tt_qwen4 import gates
 
 EVIDENCE = Path(__file__).resolve().parents[3] / "packaging" / "evidence" / "p150"
-WAVEFIVE = EVIDENCE / "wavefive-r7-9700x"
+CARD = EVIDENCE / "wavefive-r7-9700x"
 
 
 def earlier_run(name):
@@ -116,23 +116,23 @@ def test_committed_model_gate_run_passes_and_heldout_accurate_misses_top1():
     assert "next-token top-1 6/9 < 7" in fails
 
 
-def wavefive(name):
-    return json.loads((WAVEFIVE / name).read_text())
+def card_result(name):
+    return json.loads((CARD / name).read_text())
 
 
 @pytest.mark.parametrize("name", ["silu_gate", "stock_softplus", "no_inject", "no_ple", "ngram_shift", "no_rope"])
-def test_wavefive_controls_trip_their_target(name):
-    assert gates.check_control(wavefive(f"control_{name}.json")) == []
+def test_card_controls_trip_their_target(name):
+    assert gates.check_control(card_result(f"control_{name}.json")) == []
 
 
-def test_wavefive_layer_gates_pass():
-    assert gates.check_layers(wavefive("gates.json")) == []
+def test_card_layer_gates_pass():
+    assert gates.check_layers(card_result("gates.json")) == []
 
 
 @pytest.mark.parametrize("profile, split", [("fast", "gate"), ("fast", "heldout"), ("accurate", "gate"),
                                             ("accurate", "heldout")])
-def test_wavefive_model_gates_pass(profile, split):
-    fails = gates.check_model(wavefive(f"eval.{profile}.{split}.json"), wavefive(f"score_eval.{profile}.{split}.json"))
+def test_card_model_gates_pass(profile, split):
+    fails = gates.check_model(card_result(f"eval.{profile}.{split}.json"), card_result(f"score_eval.{profile}.{split}.json"))
     # The chained final-layer residual runs on the fast gate split only (card, performance section).
     expected = [] if (profile, split) == ("fast", "gate") else ["chain_seq0 holds 0 layers, not 40"]
     assert fails == expected
