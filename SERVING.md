@@ -8,9 +8,11 @@ Run these inside tt-metal's `python_env` at `18b718f8`, after installing the pac
 the weights ([PYTHON.md, "Install"](PYTHON.md#install)).
 
 ```bash
-QWEN4_WEIGHTS=<snapshot dir> QWEN4_CACHE=<tensor cache dir> QWEN4_PROFILE=fast \
+QWEN4_WEIGHTS=weights/qwen4 QWEN4_CACHE=tt_cache QWEN4_PROFILE=fast \
   python -m uvicorn --host 127.0.0.1 --port 20000 tt_qwen4.server.app:app
 ```
+
+Run it from the repository root. `QWEN4_WEIGHTS` can also be a Hugging Face snapshot folder, if you used `hf download`.
 
 - `GET /health`: 200 once the model is loaded, 503 with the reason while starting or after a failed start.
 - `GET /v1/models`: one model, `qwen4-35b-a3b-p150`.
