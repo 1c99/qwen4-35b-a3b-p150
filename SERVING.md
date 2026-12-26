@@ -1,12 +1,14 @@
 # Serving
 
-> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
 > this release. Commands below that compare with them (the smoke test's reference check, the device
 > accuracy tests) need those files.
 
+Run these inside tt-metal's `python_env` at `18b718f8`, after installing the package there with `uv pip` and fetching
+the weights ([PYTHON.md, "Install"](PYTHON.md#install)).
 
 ```bash
-QWEN4_WEIGHTS=<snapshot dir> QWEN4_CACHE=<tensor cache dir> QWEN4_PROFILE=accurate \
+QWEN4_WEIGHTS=<snapshot dir> QWEN4_CACHE=<tensor cache dir> QWEN4_PROFILE=fast \
   python -m uvicorn --host 0.0.0.0 --port 20000 tt_qwen4.server.app:app
 ```
 
@@ -21,7 +23,7 @@ QWEN4_WEIGHTS=<snapshot dir> QWEN4_CACHE=<tensor cache dir> QWEN4_PROFILE=accura
   and prompt plus `max_tokens` beyond 2048 tokens are rejected with 400.
 - One request at a time: the server holds one p150 and serialises requests.
 
-Environment: `QWEN4_WEIGHTS`, `QWEN4_CACHE`, `QWEN4_PROFILE` (`fast` | `accurate`, default `accurate`),
+Environment: `QWEN4_WEIGHTS`, `QWEN4_CACHE`, `QWEN4_PROFILE` (`fast` | `accurate`, default `fast`),
 `QWEN4_TRACE` (default 1), `QWEN4_BACKEND` (`tt`, the only backend).
 
 Smoke test against a running server: `python -m tt_qwen4.server.smoke_test --port 20000`

@@ -34,12 +34,12 @@ Every speed row and how it was measured: [docs/PERFORMANCE.md](docs/PERFORMANCE.
 
 ## Quickstart
 
-**Install.**
+**Install.** This runs only on a p150a: first set up tt-metal `18b718f8` and its `python_env` ([PYTHON.md](PYTHON.md#install); it has `ttnn` and the tt-metal `models/` code, and `uv` but no `pip`). The weights and tensor cache need about 140 GB of disk.
 
 ```bash
-git clone https://github.com/1c99/qwen4-35b-a3b-p150
-cd qwen4-35b-a3b-p150
-pip install -e ".[server]"
+export TT_METAL_HOME=$HOME/tt-metal && source $TT_METAL_HOME/python_env/bin/activate
+git clone https://github.com/1c99/qwen4-35b-a3b-p150 && cd qwen4-35b-a3b-p150
+uv pip install -e ".[server]"
 code/scripts/fetch_samples.sh weights/qwen4    # the pinned checkpoint, about 114 GB
 ```
 

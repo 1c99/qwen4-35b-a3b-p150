@@ -1,14 +1,57 @@
 # Python API
 
-> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
 > this release. Commands below that compare with them (the smoke test's reference check, the device
 > accuracy tests) need those files.
 
+## Install
+
+`tt` on one p150a is the only backend, so this needs tt-metal. `ttnn`, and the tt-metal `models/` code this package
+imports, come from tt-metal's `python_env` at `18b718f8cc9c9f15ecec754e28489d1dc915dd81` (v0.81.0-rc1); this package
+declares neither.
+
+You need Linux with the p150a's driver, firmware and hugepages already set up (`tt-smi` shows the card; see
+"Prerequisites" in [tt-metal's INSTALLING.md](https://github.com/tenstorrent/tt-metal/blob/18b718f8cc9c9f15ecec754e28489d1dc915dd81/INSTALLING.md)),
+and about 140 GB of free disk for the weights (114 GB) and the tensor cache (26 GB). The port was measured on Ubuntu
+24.04.5.
+
+Once, build tt-metal at the pinned commit (tt-metal's own source install):
+
+```bash
+git clone https://github.com/tenstorrent/tt-metal.git ~/tt-metal
+cd ~/tt-metal
+git checkout 18b718f8cc9c9f15ecec754e28489d1dc915dd81     # v0.81.0-rc1
+git submodule update --init --recursive
+sudo ./install_dependencies.sh
+./build_metal.sh
+./create_venv.sh
+```
+
+In every new shell:
+
+```bash
+export TT_METAL_HOME=$HOME/tt-metal PYTHONPATH=$HOME/tt-metal
+source $TT_METAL_HOME/python_env/bin/activate
+```
+
+Then install this package into that environment. It has `uv` but no `pip`:
+
+```bash
+git clone https://github.com/1c99/qwen4-35b-a3b-p150 ~/qwen4-35b-a3b-p150
+cd ~/qwen4-35b-a3b-p150
+uv pip install -e ".[server]"
+code/scripts/fetch_samples.sh weights/qwen4     # the pinned checkpoint, about 114 GB
+```
+
+Then save the example below as `chat.py` in this folder and run `python chat.py`, or start the HTTP server
+(`SERVING.md`). Worker dispatch, which a p150a needs on this tt-metal, is the default here.
+
+## Use
 
 ```python
 from tt_qwen4.api import Qwen4
 
-with Qwen4.open("<snapshot of Qwen/Qwen4-35B-A3B>", cache_root="<ttnn tensor cache dir>", profile="accurate") as llm:
+with Qwen4.open("weights/qwen4", cache_root="tt_cache", profile="fast") as llm:   # the snapshot and the tensor cache
     r = llm.chat([{"role": "user", "content": "Name three primary colours."}], max_tokens=64, enable_thinking=False)
     print(r["text"], r["ttft_s"], r["decode_tok_s"])
     print(llm.complete("The capital of France is", max_tokens=8)["text"])
