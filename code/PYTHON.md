@@ -61,7 +61,7 @@ with Qwen4.open("weights/qwen4", cache_root="tt_cache", profile="fast") as llm: 
   decoder (9.9 s measured on the test PC with the tensor cache filled and the checkpoint in the
   page cache) and closes the card on exit. The first open converts the bf16 checkpoint into the ttnn tensor cache
   (about 26 GB, 74.0 s measured with a cold page cache), in a subdirectory of `cache_root` named after the
-  checkpoint revision.
+  checkpoint: the commit for a Hugging Face cache snapshot, `local-<hash>` for a plain folder such as `weights/qwen4`.
 - `chat(messages, max_tokens=128, enable_thinking=None)` renders the checkpoint's own chat template and decodes
   greedily. `complete(prompt, max_tokens=128)` continues raw text.
 - Both return `text`, `prompt_tokens`, `completion_tokens`, `finish_reason` (`stop` or `length`), `ttft_s` and

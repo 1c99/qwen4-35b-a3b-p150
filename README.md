@@ -90,8 +90,9 @@ Cite the upstream model as its authors ask on the [Qwen/Qwen4-35B-A3B model card
   your network requires one, log in with your own account first:
 
   ```bash
-  pip install -U "huggingface_hub[cli]"
+  # hf comes with the Quickstart install (activate that environment first)
   hf auth login          # your own Hugging Face token
+  # downloads into the Hugging Face cache, separate from the Quickstart's weights/qwen4 (do one, not both)
   hf download Qwen/Qwen4-35B-A3B --revision 849378c8db0d4537b7c6731738147378729d8920
   ```
 
