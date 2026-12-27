@@ -6,8 +6,7 @@ All notable changes to qwen4-35b-a3b-p150 are listed here. The format follows
 
 ## [Unreleased]
 
-- docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section
-  4(d)).
+- docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - Docs only, after an install test that followed these pages: `hf` comes with the Quickstart install; `PYTHON.md` describes the tensor-cache folder name correctly; the host command in `SERVING.md` listens on 127.0.0.1, because the server has no authentication.
 - Docs only: the README, `PYTHON.md` and `SERVING.md` say the port needs tt-metal `18b718f8` and how to set it up; `SERVING.md` gives the default profile as `fast`, which it is; the release banner no longer names v0.1.1. No code line, number or result changed. `code/PYTHON.md` changed too, so `code_sha256` in `build_info.json` changed.
 - Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
