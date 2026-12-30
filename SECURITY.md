@@ -17,7 +17,7 @@ execution through a loaded file.
 ## Reporting a wrong or unsafe output
 
 A wrong output is a bug, not a vulnerability. Open a public issue with the input source (a public sample only),
-the backend (`tt` or `cpu_fp32`), the profile, and the output you expected. **Never attach patient data**: no
+the profile (`fast` or `accurate`), and the output you expected. **Never attach patient data**: no
 patient images, reports or identifiers.
 
 ## Supported versions

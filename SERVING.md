@@ -1,8 +1,8 @@
 # Serving
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release. Commands below that compare with them (the smoke test's reference check, the device
-> accuracy tests) need those files.
+> **Releases v0.1.x.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release. The device accuracy tests need those files. The smoke test below does
+> not read them: it checks a few fixed answers and two rejected requests.
 
 Run these inside tt-metal's `python_env` at `18b718f8`, after installing the package there with `uv pip` and fetching
 the weights ([PYTHON.md, "Install"](PYTHON.md#install)).

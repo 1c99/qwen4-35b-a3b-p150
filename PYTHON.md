@@ -1,8 +1,7 @@
 # Python API
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release. Commands below that compare with them (the smoke test's reference check, the device
-> accuracy tests) need those files.
+> **Releases v0.1.x.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release. The device accuracy tests need those files.
 
 ## Install
 

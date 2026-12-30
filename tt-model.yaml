@@ -136,15 +136,15 @@ card:
     - Upstream code: none vendored; the fp32 reference runs transformers (Apache-2.0) at commit `c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c` in its own environment, and the n-gram hash in `code/tt_qwen4/host/ngram.py` follows its Qwen4 code.
     - Port and serving code (`code/`): Apache-2.0; the Gated DeltaNet, gated attention and sparse MoE blocks are imported from tt-metal's qwen36 demo.
     - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
-    - Samples: `code/tt_qwen4/samples/`, prompts and fp32 reference results written for this package, Apache-2.0.
+    - Samples: `code/tt_qwen4/samples/`, prompts and chat questions written for this package, Apache-2.0.
     - Media: `media/demo.md`, a transcript of model output generated on a p150a, Apache-2.0.
   related: |
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
-    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/medsam-p150](https://github.com/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
-    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
-    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
-    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 pathology tile encoder on the p150.
+    - [1c99/medgemma-4b-p150](https://github.com/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
+    - [1c99/flexray-p150](https://github.com/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://github.com/1c99/h-optimus-0-p150): H-optimus-0 pathology tile encoder on the p150.
   license:
     id: apache-2.0
   pipeline_tag: "text-generation"

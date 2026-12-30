@@ -1,6 +1,6 @@
 # Samples
 
-> **Release v0.1.1.** The `*.reference.json` files described here are not in this release.
+> **Releases v0.1.x.** The `*.reference.json` files described here are not in this release.
 
 
 - `prompts.json`: the gate split, 8 raw-text prompts written for this package.

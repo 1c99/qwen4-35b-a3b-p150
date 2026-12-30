@@ -24,7 +24,7 @@ Data
   packaging/evidence/config.json is the model configuration of Qwen/Qwen4-35B-A3B at the commit above, Apache-2.0.
   packaging/evidence/tensors.json lists the name, dtype and shape of each tensor in that checkpoint (no
   weight values).
-  code/tt_qwen4/samples/: prompts and chat questions written for this package, with fp32 reference results,
+  code/tt_qwen4/samples/: prompts and chat questions written for this package,
   Apache-2.0. media/demo.md: model output generated on a p150a for questions written for this package,
   Apache-2.0. The repository holds no patient data.
 

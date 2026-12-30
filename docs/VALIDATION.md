@@ -21,7 +21,7 @@ Rows per profile: `accurate` 4 PASS, 2 FAIL; `fast` 4 PASS, 2 FAIL. Every row of
 | `fast` | heldout | `next_token_in_top5` | 1.0 | 1.0 | 0.0 | 0.0 | 0.001 | PASS |
 | `fast` | heldout | `tf_agreement` | 0.9521739130434783 | 0.9608695652173913 | 0.047826086956521685 | 0.03913043478260869 | 0.05969565217391304 | PASS |
 
-The rows are copied as they are from the run's results file (sha256 `97656df23b34b1a1eac8c672a0eaaac12e460a028a5d246bf1192f48faeee721`, code at `fd2316d`, scored 2026-12-17). That file is not part of this release, and the commit is from the development history, which is not public.
+The rows are copied as they are from the run's results file (sha256 `97656df23b34b1a1eac8c672a0eaaac12e460a028a5d246bf1192f48faeee721`, code at `fd2316d`, scored 2026-12-17). That file is [`results.json`](../packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json) in this release; the commit it names is from the development history, which is not public.
 
 Release v0.1 ships the code, the fp32 CPU reference backend, the HTTP server and the speed measurements of the test PC.
 The accuracy gates and the reference outputs they are checked against are not part of this release.
