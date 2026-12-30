@@ -113,7 +113,7 @@ card:
     `GET /health` and `GET /v1/models` report the server state. The prompt is rendered by the chat template of the
     pinned checkpoint. In Python, `tt_qwen4.api.Qwen4.open(...)` gives `chat` and `complete`.
   performance: |
-    **v2 accuracy check: FAIL (8 of 12 rows pass), results not published yet.** The check ran on 2026-12-17 on the test PC's p150a, on the model code that this release ships. It compares the p150a with the same model in fp32 on a CPU, with [pass criteria fixed before the measurement](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_PREREG.md). It measures agreement with fp32, not task accuracy.
+    **v2 accuracy check: FAIL (8 of 12 rows pass).** The check ran on 2026-12-17 on the test PC's p150a, on the model code that this release ships. It compares the p150a with the same model in fp32 on a CPU, with [pass criteria fixed before the measurement](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_PREREG.md). It measures agreement with fp32, not task accuracy. [Every row](https://github.com/1c99/qwen4-35b-a3b-p150/blob/main/docs/VALIDATION.md).
 
     ### Speed on a p150
 
